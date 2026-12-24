@@ -53,13 +53,19 @@ def load_pairs():
     return importlib.import_module(PAIRS_MODULE).PAIRS
 
 
+_REMINDER = "\n\nThink briefly. End your reply with <answer>your final answer</answer>."
+
+
 def build_prompt(question):
     """Chat messages for one task; train.py must use this unchanged."""
+    # without the two worked examples the base model leaves out the tags in most replies
     return [
-        {
-            "role": "user",
-            "content": f"{question}\n\nReason briefly, then give your final answer inside <answer></answer> tags.",
-        }
+        {"role": "system", "content": "Think briefly, then end every reply with your final answer inside <answer></answer> tags."},
+        {"role": "user", "content": "What is 2 + 3?" + _REMINDER},
+        {"role": "assistant", "content": "2 + 3 = 5\n<answer>5</answer>"},
+        {"role": "user", "content": "Write the word 'cat' backwards." + _REMINDER},
+        {"role": "assistant", "content": "The letters are c, a, t. Backwards: t, a, c.\n<answer>tac</answer>"},
+        {"role": "user", "content": question + _REMINDER},
     ]
 
 
