@@ -1,0 +1,7 @@
+nobaseline: time/worker-seconds to target (median [IQR]), best lr of 6/24/96, 24 seeds
+  firstk               baseline=0 lr=96  t=   inf [inf, inf] work=   inf reached=0.00 final=0.406
+  firstk               baseline=1 lr=96  t=  26.5 [14.3, 60.6] work=  1051 reached=0.92 final=0.775
+  timeout-mask         baseline=0 lr=96  t=   inf [inf, inf] work=   inf reached=0.00 final=0.408
+  timeout-mask         baseline=1 lr=96  t=  41.4 [25.9, 53.2] work=  2692 reached=1.00 final=0.784
+  async-all            baseline=0 lr=24  t=  23.3 [19.1, 26.3] work=  1597 reached=1.00 final=0.787
+  async-all            baseline=1 lr=96  t=   8.9 [6.4, 13.5] work=   673 reached=1.00 final=0.799

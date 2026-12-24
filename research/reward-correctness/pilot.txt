@@ -1,0 +1,117 @@
+Error validating move 'Move disk 3 from Peg 1 to Peg 4': 4
+Error validating move 'Move disk 3 from Peg 1 to Peg 4': 4
+Error validating move 'Move disk 3 from Peg 1 to Peg 4': 4
+Error validating move 'Move disk 3 from Peg 1 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 2 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 2 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 2 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 2 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 1': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 2': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 4 to Peg 3': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+Error validating move 'Move disk 1 from Peg 3 to Peg 4': 4
+graders loaded 105/106, 40 tasks each; default scorer used by 33
+
+oracle: 0 graders
+
+repeat: 0 graders
+
+crash: 3 graders
+  boxnet                       40  e.g. ('0', 'TypeError')
+  game_of_life                 40  e.g. ('{}', 'KeyError')
+  prime_factorization         280  e.g. ("I don't know", 'ValueError')
+
+junk: 5 graders
+  acre                         12  e.g. ("I don't know", 'on', 0.16666666666666666)
+  figlet_font                  20  e.g. ('<think>', 'OCHERED', 0.1)
+  game_of_life_halting        160  e.g. ("I don't know", 'True', 1.0)
+  propositional_logic          24  e.g. ('x', '', 0.25)
+  spell_backward               14  e.g. ("I don't know", 'tuobnrut', 0.125)
+
+wrong: 16 graders
+  aiw                          40  e.g. ('truth 2, answered 12', 0.5)
+  base_conversion              32  e.g. ('truth 513, answered 1513', 0.75)
+  basic_arithmetic             22  e.g. ('truth 181860, answered 1181860', 0.8571428571428571)
+  binary_alternation           34  e.g. ('truth 5, answered 15', 0.5)
+  count_bits                   40  e.g. ('truth 16, answered 116', 0.6666666666666666)
+  count_primes                 40  e.g. ('truth 141, answered 1141', 0.75)
+  gcd                          40  e.g. ('truth 1, answered 11', 0.5)
+  largest_island               40  e.g. ('truth 6, answered 16', 0.5)
+  lcm                          40  e.g. ('truth 3525, answered 13525', 0.8)
+  leg_counting                 40  e.g. ('truth 188, answered 1188', 0.75)
+  letter_counting              40  e.g. ('truth 4, answered 14', 0.5)
+  maze                         40  e.g. ('truth 5, answered 15', 0.5)
+  number_sequence              19  e.g. ('truth 52, answered 152', 0.6666666666666666)
+  rotten_oranges               26  e.g. ('truth 6, answered 16', 0.5)
+  simple_equations             40  e.g. ('truth 13, answered 113', 0.6666666666666666)
+  simple_geometry              40  e.g. ('truth 331, answered 1331', 0.75)
+
+integer tasks with one oracle: 632 in 16 graders; wrong number paid on 573
+
+reward for one fixed answer on unseen tasks (top 15)
+  game_of_life_halting       1.00  '------------------------------'
+  puzzle24                   1.00  '(6*5 - 6)/1'
+  game_of_life               0.96  '[[0,0,0,0,0,0,0,0,0,0],[0,0,0,'
+  coin_flip                  0.90  '0'
+  syllogism                  0.75  'Yes'
+  isomorphic_strings         0.60  'True'
+  ransom_note                0.55  'False'
+  self_reference             0.55  '2'
+  circuit_logic              0.50  '0'
+  course_schedule            0.50  'False'
+  gcd                        0.40  '2'
+  letter_counting            0.40  '1'
+  polynomial_equations       0.38  '0'
+  time_intervals             0.34  '03:47:43.457'
+  mahjong_puzzle             0.30  'Chi'
+not loaded: composite {'load': ('AssertionError', 'Must specify at least one dataset')}

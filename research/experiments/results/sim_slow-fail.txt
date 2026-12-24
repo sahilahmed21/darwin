@@ -1,0 +1,12 @@
+slow-fail: time/worker-seconds to target (median [IQR]), best lr of 6/24/96, 24 seeds
+  sync                 baseline=1 lr=96  t=  30.6 [27.8, 34.7] work=   354 reached=1.00 final=0.792
+  firstk               baseline=1 lr=96  t=   8.9 [6.5, 12.2] work=   345 reached=1.00 final=0.785
+  firstk+spw           baseline=1 lr=96  t=   9.5 [6.4, 11.0] work=   369 reached=1.00 final=0.783
+  firstk+strat         baseline=1 lr=96  t=   7.5 [6.7, 10.1] work=   273 reached=0.96 final=0.773
+  async-all            baseline=1 lr=96  t=   7.9 [6.3, 8.2] work=   632 reached=1.00 final=0.799
+  async-maxstale1      baseline=1 lr=96  t=   8.3 [6.3, 9.9] work=   652 reached=1.00 final=0.790
+  timeout-mask         baseline=1 lr=96  t=   7.1 [5.7, 8.2] work=   484 reached=1.00 final=0.794
+  timeout-mask+strat   baseline=1 lr=96  t=   5.9 [4.6, 6.9] work=   403 reached=0.96 final=0.786
+  timeout-zero         baseline=1 lr=96  t=   5.1 [5.0, 6.4] work=   354 reached=1.00 final=0.793
+  timeout-audit        baseline=1 lr=96  t=   7.3 [6.1, 9.7] work=   543 reached=1.00 final=0.793
+  timeout-audit-dr     baseline=1 lr=96  t=   6.8 [5.3, 8.1] work=   478 reached=1.00 final=0.793
