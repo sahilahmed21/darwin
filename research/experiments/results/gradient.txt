@@ -1,0 +1,37 @@
+calibrated shift 1.226
+correlated
+  all 1024                           mean=+0.05012 bias=+0.00000 rmse=0.00000 wrong%=0.00
+  first 768                          mean=-0.01335 bias=-0.06347 rmse=0.06367 wrong%=85.75
+  first 800                          mean=-0.00373 bias=-0.05385 rmse=0.05404 wrong%=61.50
+  768 + 32 HT audits                 mean=+0.05044 bias=+0.00032 rmse=0.01085 wrong%=0.10
+  uniform random 800                 mean=+0.05000 bias=-0.00012 rmse=0.00577 wrong%=0.00
+  768 + 128 HT audits                mean=+0.05029 bias=+0.00016 rmse=0.00408 wrong%=0.00
+  worker-s: drop 2363  +32audits 2443  run-all 3000 | cutoff t=3.91 max t=22.64
+independent
+  all 1024                           mean=+0.05052 bias=+0.00000 rmse=0.00000 wrong%=0.00
+  first 768                          mean=+0.05052 bias=-0.00001 rmse=0.00652 wrong%=0.00
+  first 800                          mean=+0.05059 bias=+0.00007 rmse=0.00591 wrong%=0.00
+  768 + 32 HT audits                 mean=+0.05075 bias=+0.00022 rmse=0.01415 wrong%=0.25
+  uniform random 800                 mean=+0.05025 bias=-0.00027 rmse=0.00581 wrong%=0.00
+  768 + 128 HT audits                mean=+0.05079 bias=+0.00026 rmse=0.00563 wrong%=0.00
+  worker-s: drop 1033  +32audits 1057  run-all 1226 | cutoff t=1.50 max t=7.20
+break-even: audit(32 of 256) vs drop, by duration/outcome coupling
+  shift=0.00 drop=0.00640 ht32=0.01408 ht64=0.00959 ht128=0.00539
+  shift=0.05 drop=0.00763 ht32=0.01414 ht64=0.00937 ht128=0.00542
+  shift=0.10 drop=0.01048 ht32=0.01429 ht64=0.00935 ht128=0.00535
+  shift=0.20 drop=0.01751 ht32=0.01389 ht64=0.00937 ht128=0.00524
+  shift=0.30 drop=0.02476 ht32=0.01341 ht64=0.00878 ht128=0.00506
+  shift=0.50 drop=0.03799 ht32=0.01315 ht64=0.00854 ht128=0.00499
+  shift=0.80 drop=0.05343 ht32=0.01193 ht64=0.00764 ht128=0.00439
+  768+32 difference est. corr~0.00   mean=+0.05015 bias=+0.00026 rmse=0.01281 wrong%=0.05
+     prediction only, no audit       mean=+0.00219 bias=-0.04770 rmse=0.04796 wrong%=40.50
+  768+32 difference est. corr~0.82   mean=+0.04994 bias=+0.00005 rmse=0.00736 wrong%=0.00
+     prediction only, no audit       mean=+0.03232 bias=-0.01757 rmse=0.01779 wrong%=0.20
+  768+32 difference est. corr~0.96   mean=+0.04982 bias=-0.00007 rmse=0.00387 wrong%=0.00
+     prediction only, no audit       mean=+0.05039 bias=+0.00050 rmse=0.00154 wrong%=0.00
+  768+32 difference est. corr~0.99   mean=+0.04990 bias=+0.00001 rmse=0.00172 wrong%=0.00
+     prediction only, no audit       mean=+0.05936 bias=+0.00947 rmse=0.00949 wrong%=0.00
+GRPO group normalisation (G=16, drop slowest 4)
+  drop    full=+0.0664 est=+0.0580 bias=-0.0084 +-0.0006 rmse/group=0.0921
+  audit1  full=+0.0664 est=+0.0661 bias=-0.0003 +-0.0006 rmse/group=0.0797
+  audit2  full=+0.0664 est=+0.0665 bias=+0.0000 +-0.0003 rmse/group=0.0477

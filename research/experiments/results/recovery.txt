@@ -1,0 +1,9 @@
+E4 crash hazard h; duration d; reward higher for long tasks (deep .8 med 3, shallow .4 med 1)
+ h=0.05: true deep share=0.499 E[r]=0.601 | regenerate deep=0.471 E[r]=0.587 (theory 0.472) | weight e^(hd): deep=0.498 E[r]=0.598 ESS=0.99
+ h=0.2: true deep share=0.499 E[r]=0.601 | regenerate deep=0.396 E[r]=0.559 (theory 0.400) | weight e^(hd): deep=0.495 E[r]=0.599 ESS=0.89
+ h=0.5: true deep share=0.499 E[r]=0.601 | regenerate deep=0.294 E[r]=0.518 (theory 0.291) | weight e^(hd): deep=0.505 E[r]=0.602 ESS=0.34
+E5 exhaustive single+double crash enumeration: each optimizer step must be applied exactly once
+  checkpoint then mark-consumed          schedules=277 duplicated=86 lost=0
+  mark-consumed then checkpoint          schedules=277 duplicated=0 lost=86
+  one atomic commit                      schedules=277 duplicated=0 lost=0
+  consumed set derived from checkpoint   schedules=277 duplicated=0 lost=0
