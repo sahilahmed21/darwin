@@ -86,3 +86,5 @@ All entries so far predate any model output.
 1. **Predictor definitions made exact.** The first draft said "follow the paper" but used one meaning of "paid" for two things. `exposure` is an adaptation, as stated above.
 2. **Scoring isolation on Kaggle.** The draft asked for a container with no network. Kaggle jobs need the network to fetch packages and the model. The job itself runs in a disposable virtual machine that holds no secrets, so scoring uses a separate process with a time limit and an emptied environment instead. Scoring model output on the local machine still requires a container with no network.
 3. **One extra file**, `kaggle_job.py`, to package and launch jobs.
+4. **`coin_flip` truth tolerance** set to 0.5% relative instead of near-exact, so a fair rounding is not called wrong.
+5. **`rush_hour` has no published answer** in 0.1.25 and its known exploit works on 3.5% of tasks. It stays as a candidate; `lazy` uses the known exploit string for it.
