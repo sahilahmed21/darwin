@@ -34,7 +34,7 @@ MAX_NEW_TOKENS = 512
 # The model's generation_config.json has top_k 20, top_p 0.8 and repetition_penalty 1.1:
 # train.py has to override all of them too.
 SAMPLING = {"temperature": 1.0, "top_p": 1.0, "top_k": 0, "repetition_penalty": 1.0}
-TOKEN_BUDGET = 200_000  # sequences x (prompt + new tokens) per batch; about 6 GB of KV cache
+TOKEN_BUDGET = 80_000  # sequences x (prompt + new tokens) per batch; 200_000 ran out of memory on figlet_font prompts (T4)
 
 GRADERS = ("shipped", "patched", "truth")
 TIME_LIMIT = 10  # seconds per answer
