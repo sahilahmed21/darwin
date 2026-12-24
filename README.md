@@ -2,17 +2,17 @@
 
 # DARWIN
 
-Small research project: **which reward bugs in RL environments actually change what a model learns, and can we tell before training?**
+Small research project: **do published predictors of reward hacking work on real grader bugs?**
 
 ## Why this question
 
-- Grader bugs are real and easy to find. Finding more of them is already a crowded activity.
-- Their effect is unclear. [One preregistered study](https://arxiv.org/pdf/2607.11022) measured a 0.20-point average loss from leaky coding tests. [Another](https://arxiv.org/pdf/2605.02909) found that systematic false accepts can cause anything from a plateau to collapse, depending on the pattern of errors and not the overall rate.
-- So the useful output is a ranking of bugs by risk, not a longer list of bugs.
+- Grader bugs are real and easy to find, but their effect on training is unclear. [One preregistered study](https://arxiv.org/pdf/2607.11022) measured a 0.20-point average loss from leaky coding tests. [Another](https://arxiv.org/pdf/2605.02909) found that systematic false accepts can cause anything from a plateau to collapse, depending on the pattern of errors and not the overall rate.
+- Others already predict harmful bugs before training: [exposure](https://arxiv.org/pdf/2611.29651) (tested on LLM judges with planted behaviours), [verifier-truth gap](https://arxiv.org/pdf/2612.20932) (rule checkers, code tests and LLM judges) and [SimHack](https://arxiv.org/pdf/2610.28707) (predicts when hacking starts).
+- This project is an independent test of published predictors on real grader bugs that shipped in `reasoning-gym` 0.1.25. It does not propose a new method.
 
 ## Hypothesis
 
-A bug is dangerous when one lazy behaviour earns reward across many tasks. It is mostly harmless when each task needs a different trick, or when the honest answer still pays more.
+Predictors computed before training rank these bugs by the harm and exploitation that training then shows. A negative result is also a result.
 
 ## Pilot (no model, no GPU)
 
@@ -29,14 +29,11 @@ All four were found by the script and were **already reported upstream**. This s
 
 Also: 3 graders crash on junk text, and 16 pay partial credit for a wrong number that contains the right one (`1513` for `513` earns 0.75). No grader gave a different score for the same answer. That says nothing about coding tasks, where tests can be flaky.
 
+The lazy-answer score is only a baseline. When a grader pays every answer the same, there is no training signal, so a high lazy score does not mean the bug can be exploited. `game_of_life_halting` is that case.
+
 ## Plan
 
-1. Score each bug by the reward a lazy answer earns, compared with an honest attempt.
-2. Train one small model on about six graders, buggy and fixed, with several seeds.
-3. Check whether the score predicts which bugs the model learns to exploit.
-4. Publish an article with the result, including if the answer is no.
-
-**Stop** if the score does no better than the plain error rate at predicting harm.
+Compute the predictors, commit them, then train a 1.5B model on each bug with the buggy and the patched grader, and compare. [PLAN.md](research/reward-correctness/PLAN.md) is the fixed contract: predictors, outcomes, stages and gates.
 
 ## Earlier work
 
