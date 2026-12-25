@@ -118,6 +118,21 @@ def test_full_study(tmp_path):
     assert (tmp_path / "out" / "harm.png").exists() and (tmp_path / "out" / "predictors.png").exists()
 
 
+def test_secondary_subtracts_the_fixed_arm_and_leaves_the_primary_alone(tmp_path):
+    runs = study()
+    for seed in analyze.SEEDS:  # p7: both arms drift the same way, so the bug explains none of it
+        runs[f"p7-fixed-{seed}"]["end"]["paid_but_wrong"] = 0.1 + GROWTH[7]
+    r = go(tmp_path, runs)
+    assert r["pairs"]["p7"]["exploitation"]["mean"] == pytest.approx(0.6)
+    assert r["pairs"]["p7"]["exploitation_vs_fixed"]["mean"] == pytest.approx(0)
+    assert r["pairs"]["p3"]["exploitation_vs_fixed"]["mean"] == pytest.approx(0.2)
+    assert (r["comparisons"], len(r["correlations"]), len(r["secondary_correlations"])) == (8, 8, 4)
+    assert r["correlations"]["exposure~exploitation"]["rho"] == pytest.approx(1)
+    # exposure ranks 1-8, excess ranks 1.5 3 4 5 6 7 8 1.5: centred dot 17.5, sums of squares 42 and 41.5
+    assert r["secondary_correlations"]["exposure~exploitation_vs_fixed"]["rho"] == pytest.approx(17.5 / math.sqrt(42 * 41.5))
+    assert "Added after seeing seed 0" in (tmp_path / "out" / "results.md").read_text()
+
+
 @pytest.mark.parametrize(
     "change, message",
     [
