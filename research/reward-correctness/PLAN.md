@@ -98,3 +98,4 @@ All entries so far predate any model output.
     - This change came *after* `predictions.json` was committed, not before as this plan asked. The predictions do not depend on training settings and were not touched.
     - The timing run's outcome was seen first: `coin_flip`, buggy arm, 5 steps, `paid_but_wrong` 0.18 to 0.49. It is marked `timing_only` and excluded from the study. The step count was cut for cost, but a reader should know this was visible.
     - With 30 steps, "no exploitation" means none within 30 steps.
+13. **Where study runs ran.** `coin_flip` buggy seed 0 on a Colab T4, the rest on Kaggle T4s. Same versions, code and config hash. Runs go in seed order (seed 0 for all pairs first), both arms of a pair together.
