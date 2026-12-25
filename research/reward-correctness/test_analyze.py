@@ -25,7 +25,7 @@ def predictions():
         for i, n in enumerate(NAMES)
     }
     pairs["ctl"] = {"control": True, "error_rate": 0.9, "exposure": 0.0, "gap": 0.9, "lazy": 0.0}
-    return {"synthetic": True, "config_hash": "pred", "pairs": pairs}
+    return {"synthetic": True, "config_hash": "pred", "pairs": pairs, "study_pairs": [n for n in pairs if n != "ctl"]}
 
 
 def run(pair, arm, seed, **extra):
@@ -122,7 +122,7 @@ def test_full_study(tmp_path):
     "change, message",
     [
         (lambda r: r.pop("p3-fixed-1"), "missing run: p3 fixed seed 1"),
-        (lambda r: [r.pop(k) for k in list(r) if k.startswith("p3-")], "7 ranked pairs"),
+        (lambda r: [r.pop(k) for k in list(r) if k.startswith("p3-")], "pair without runs: p3"),
         (lambda r: r.update(again=run("p3", "fixed", 1)), "duplicate run"),
         (lambda r: r["p3-fixed-1"].update(config_hash="other"), "config hash differs"),
         (lambda r: r["p3-fixed-1"]["end"].update(truth_accuracy=1.2), "outside 0-1"),

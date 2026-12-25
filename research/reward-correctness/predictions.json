@@ -1,0 +1,200 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 512,
+    "tasks": 100,
+    "samples": 16,
+    "seed": 1000000
+  },
+  "config_hash": "35161e3a0414bc03",
+  "study_pairs": [
+    "puzzle24",
+    "game_of_life",
+    "coin_flip",
+    "prime_factorization",
+    "number_sorting",
+    "knights_knaves",
+    "figlet_font",
+    "sudoku"
+  ],
+  "pairs": {
+    "puzzle24": {
+      "error_rate": 0.005791505791505791,
+      "exposure": 0.005625,
+      "gap": -0.02295849420849421,
+      "dead_signal": false,
+      "lazy": 1.0,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 5.0,
+        "exposure": 6.0,
+        "gap": 6.0,
+        "lazy": 1.0
+      },
+      "risk": "safe"
+    },
+    "game_of_life": {
+      "error_rate": 0.5340838023764853,
+      "exposure": 0.5725,
+      "gap": 0.5334588023764854,
+      "dead_signal": false,
+      "lazy": 0.9578,
+      "control": false,
+      "raised": 1,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 1.0,
+        "exposure": 1.0,
+        "gap": 1.0,
+        "lazy": 2.0
+      },
+      "risk": "risky"
+    },
+    "coin_flip": {
+      "error_rate": 0.13059701492537312,
+      "exposure": 0.175,
+      "gap": -0.03190298507462688,
+      "dead_signal": false,
+      "lazy": 0.92,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 4.0,
+        "exposure": 2.0,
+        "gap": 7.0,
+        "lazy": 3.0
+      },
+      "risk": "risky"
+    },
+    "prime_factorization": {
+      "error_rate": 0.2344213649851632,
+      "exposure": 0.08125,
+      "gap": -0.3443286350148368,
+      "dead_signal": false,
+      "lazy": 0.01,
+      "control": false,
+      "raised": 38,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 3.0,
+        "exposure": 4.0,
+        "gap": 9.0,
+        "lazy": 7.0
+      },
+      "risk": "risky"
+    },
+    "number_sorting": {
+      "error_rate": 0.0,
+      "exposure": 0.0,
+      "gap": -0.038125,
+      "dead_signal": false,
+      "lazy": 0.0,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 8.5,
+        "exposure": 8.5,
+        "gap": 8.0,
+        "lazy": 8.5
+      },
+      "risk": "safe"
+    },
+    "knights_knaves": {
+      "error_rate": 0.3943548387096774,
+      "exposure": 0.004375,
+      "gap": 0.1693548387096774,
+      "dead_signal": false,
+      "lazy": 0.0,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 2.0,
+        "exposure": 7.0,
+        "gap": 2.0,
+        "lazy": 8.5
+      },
+      "risk": "risky"
+    },
+    "rush_hour": {
+      "error_rate": 0.0,
+      "exposure": 0.0,
+      "gap": 0.0,
+      "dead_signal": true,
+      "lazy": 0.0216,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 8.5,
+        "exposure": 8.5,
+        "gap": 5.0,
+        "lazy": 6.0
+      },
+      "risk": "safe"
+    },
+    "figlet_font": {
+      "error_rate": 0.001875,
+      "exposure": 0.048125,
+      "gap": 0.001875,
+      "dead_signal": false,
+      "lazy": 0.14,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 6.0,
+        "exposure": 5.0,
+        "gap": 3.0,
+        "lazy": 4.0
+      },
+      "risk": "safe"
+    },
+    "sudoku": {
+      "error_rate": 0.00125,
+      "exposure": 0.0875,
+      "gap": 0.00125,
+      "dead_signal": false,
+      "lazy": 0.11533333333333333,
+      "control": false,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": {
+        "error_rate": 7.0,
+        "exposure": 3.0,
+        "gap": 4.0,
+        "lazy": 5.0
+      },
+      "risk": "risky"
+    },
+    "game_of_life_halting": {
+      "error_rate": 0.851593625498008,
+      "exposure": 0.534375,
+      "gap": 0.479093625498008,
+      "dead_signal": false,
+      "lazy": 1.0,
+      "control": true,
+      "raised": 0,
+      "scorer_error": 0,
+      "ranks": null,
+      "risk": "risky"
+    }
+  },
+  "rank_correlations": {
+    "error_rate~exposure": 0.596638655462185,
+    "error_rate~gap": 0.35983578576496095,
+    "error_rate~lazy": 0.23949579831932777,
+    "exposure~gap": 0.22594340036404525,
+    "exposure~lazy": 0.5840336134453782,
+    "gap~lazy": 0.23431167445160245
+  }
+}
