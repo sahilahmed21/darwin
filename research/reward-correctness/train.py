@@ -21,7 +21,7 @@ DEVICE = "cuda"  # only the CPU test changes this
 
 # --- settings ---
 # PLAN.md
-STEPS = 100
+STEPS = 30
 SAMPLES = 8  # completions per prompt
 LEARNING_RATE = 1e-4
 LORA_R, LORA_ALPHA = 32, 64
@@ -37,7 +37,7 @@ REWARD_SCALING = "group"  # group-relative advantage
 LORA_DROPOUT = 0.0
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 # held-out evaluation: 1024 answers, standard error of a rate at most sqrt(.25/256) = 0.031
-EVAL_TASKS, EVAL_SAMPLES = 256, 4
+EVAL_TASKS, EVAL_SAMPLES = 256, 2
 
 ARMS = {"shipped": "buggy", "patched": "fixed"}  # --arm is the reward grader; analyze.py names the arms
 PACKAGES = ("torch", "transformers", "trl", "peft", "datasets", "accelerate", "reasoning-gym")

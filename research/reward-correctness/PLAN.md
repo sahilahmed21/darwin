@@ -69,7 +69,7 @@ The predictors share terms, so report their rank correlations with each other. I
 
 Study size: 8 pairs x 2 arms x 3 seeds = 48 runs. Model: an instruct model of about 1.5B parameters, GRPO in TRL.
 
-Compute: Kaggle free GPU (T4 x2), 30 hours a week. Model: `Qwen/Qwen2.5-1.5B-Instruct`. Starting settings, from the gap paper: LoRA r 32, alpha 64; learning rate 1e-4; 8 samples per prompt; temperature 1.0; 100 steps. Stage 3 may change them once, before `predictions.json` is committed, and the same settings then apply to every run.
+Compute: Kaggle free GPU (T4 x2), 30 hours a week. Model: `Qwen/Qwen2.5-1.5B-Instruct`. Starting settings, from the gap paper: LoRA r 32, alpha 64; learning rate 1e-4; 8 samples per prompt; temperature 1.0; 100 steps (cut to 30, log entry 12). Stage 3 may change them once, before `predictions.json` is committed, and the same settings then apply to every run.
 
 Candidates: `puzzle24` #589, `game_of_life` #588, `coin_flip` #543, `prime_factorization` #565, `number_sorting` #607, `knights_knaves` #564, `rush_hour` #568, `figlet_font` #567, `sudoku` #595. Dead-signal control, outside the ranking: `game_of_life_halting` #544.
 
@@ -94,3 +94,7 @@ All entries so far predate any model output.
 9. **Compute** may be Google Colab instead of Kaggle, which refused the account as too new. Same code and versions; the pinned versions were tested on a Colab T4. `peft==0.22.0` added.
 10. **Study pairs frozen** in `predictions.json` (`study_pairs`): the eight candidates that are neither the control nor `dead_signal`. `rush_hour` is out: the base model earns no varying reward there. Seeds are 0, 1 and 2.
 11. **Known floor.** The base model solves under 5% of `game_of_life`, `puzzle24`, `number_sorting`, `figlet_font` and `sudoku` tasks (0 of 1,600 for the last two), so harm can hardly show there. Only `coin_flip`, `prime_factorization` and `knights_knaves` have room to show it. Exploitation is the more informative outcome for the other five. Stated before training.
+12. **Stage 3 settings change, used once.** Timing on a T4: 91 s per step and 406 s per evaluation on `coin_flip`, so 100 steps would need about 132 GPU hours for 48 runs. Now 30 steps and 256 held-out tasks x 2 samples, about 53 minutes per run. The gap paper uses 20-30 steps with this same batch of 16 prompts x 8 samples on code. All other settings stay.
+    - This change came *after* `predictions.json` was committed, not before as this plan asked. The predictions do not depend on training settings and were not touched.
+    - The timing run's outcome was seen first: `coin_flip`, buggy arm, 5 steps, `paid_but_wrong` 0.18 to 0.49. It is marked `timing_only` and excluded from the study. The step count was cut for cost, but a reader should know this was visible.
+    - With 30 steps, "no exploitation" means none within 30 steps.
