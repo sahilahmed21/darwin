@@ -19,6 +19,7 @@ import train
 
 PREDICTORS = ("error_rate", "exposure", "gap", "lazy")
 OUTCOMES = ("harm", "exploitation")
+SECONDARY = ("exploitation_vs_fixed",)  # added after seeing seed 0, PLAN.md log entry 15
 ARMS = ("buggy", "fixed")
 SEEDS = (0, 1, 2)
 METRICS = ("truth_accuracy", "paid_but_wrong")
@@ -94,14 +95,15 @@ def outcomes(runs, pair):
     def end_accuracy(arm, seed):
         return runs[pair, arm, seed]["end"]["truth_accuracy"]
 
-    def growth(seed):
-        run = runs[pair, "buggy", seed]
+    def growth(seed, arm="buggy"):
+        run = runs[pair, arm, seed]
         return run["end"]["paid_but_wrong"] - run["start"]["paid_but_wrong"]
 
     paired = sorted(seeds("fixed") & seeds("buggy"))
     return {
         "harm": summary({str(s): end_accuracy("fixed", s) - end_accuracy("buggy", s) for s in paired}),
         "exploitation": summary({str(s): growth(s) for s in sorted(seeds("buggy"))}),
+        "exploitation_vs_fixed": summary({str(s): growth(s) - growth(s, "fixed") for s in paired}),
     }
 
 
@@ -145,11 +147,12 @@ def analyze(predictions, runs, problems):
         }
     ranked = [n for n, p in pairs.items() if not p["control"]]
 
-    correlations = {}
-    for outcome in OUTCOMES:
+    correlations, secondary = {}, {}
+    for outcome in OUTCOMES + SECONDARY:
         have = [n for n in ranked if pairs[n][outcome]["mean"] is not None]
         for predictor in PREDICTORS:
-            correlations[f"{predictor}~{outcome}"] = correlate(
+            into = correlations if outcome in OUTCOMES else secondary
+            into[f"{predictor}~{outcome}"] = correlate(
                 [pairs[n]["predictors"][predictor] for n in have], [pairs[n][outcome]["mean"] for n in have]
             )
 
@@ -183,6 +186,7 @@ def analyze(predictions, runs, problems):
         "bonferroni_threshold": 0.05 / len(correlations),
         "pairs": pairs,
         "correlations": correlations,
+        "secondary_correlations": secondary,
         "predictor_correlations": mutual,
         "gap_call": table,
     }
@@ -226,7 +230,7 @@ def markdown(r):
         "they stay inside the range of the seed values and understate the uncertainty.",
         "",
     ]
-    for outcome in OUTCOMES:
+    for outcome in OUTCOMES + SECONDARY:
         rows = []
         for n, p in r["pairs"].items():
             o = p[outcome]
@@ -247,11 +251,19 @@ def markdown(r):
         "One small p among them is not by itself evidence of an effect. This is evidence, not proof.",
         "",
     ]
-    rows = [
-        [*k.split("~"), c["n"], fmt(c["rho"]), fmt(c["p"]), span(c["leave_one_out"])]
-        for k, c in r["correlations"].items()
+    header = ["predictor", "outcome", "pairs", "rho", "p", "rho, leaving one pair out"]
+    rows = lambda found: [
+        [*k.split("~"), c["n"], fmt(c["rho"]), fmt(c["p"]), span(c["leave_one_out"])] for k, c in found.items()
     ]
-    lines += table(["predictor", "outcome", "pairs", "rho", "p", "rho, leaving one pair out"], rows)
+    lines += table(header, rows(r["correlations"]))
+    lines += [
+        "### Secondary, not planned",
+        "",
+        "Added after seeing seed 0, so it is exploratory and outside the comparisons counted above. "
+        "exploitation_vs_fixed is the growth of paid_but_wrong in the buggy arm minus the growth in the fixed arm.",
+        "",
+    ]
+    lines += table(header, rows(r["secondary_correlations"]))
 
     lines += ["## Predictors against each other", ""]
     rows = [[k, fmt(c["rho"]), "yes" if c["same_ranking"] else "no"] for k, c in r["predictor_correlations"].items()]
