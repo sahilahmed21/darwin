@@ -178,6 +178,8 @@ def train(name, grader, seed, steps, work):
         per_device_train_batch_size=SAMPLES,  # counted in completions: one prompt per micro-batch
         num_generations=SAMPLES,
         gradient_accumulation_steps=PROMPTS,
+        # memory only: 3,400-token prompts do not fit 128 at a time on a T4; the weights are the same for every chunk
+        steps_per_generation=4 if name == "figlet_font" else None,
         shuffle_dataset=False,  # train_rows already fixed the order
         learning_rate=LEARNING_RATE,
         lr_scheduler_type="constant_with_warmup",

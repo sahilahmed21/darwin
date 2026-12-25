@@ -99,3 +99,4 @@ All entries so far predate any model output.
     - The timing run's outcome was seen first: `coin_flip`, buggy arm, 5 steps, `paid_but_wrong` 0.18 to 0.49. It is marked `timing_only` and excluded from the study. The step count was cut for cost, but a reader should know this was visible.
     - With 30 steps, "no exploitation" means none within 30 steps.
 13. **Where study runs ran.** `coin_flip` buggy seed 0 on a Colab T4, the rest on Kaggle T4s. Same versions, code and config hash. Runs go in seed order (seed 0 for all pairs first), both arms of a pair together.
+14. **`figlet_font` generates in chunks of 32 answers, not 128**, in both arms. Its prompts reach about 3,400 tokens and both first runs ran out of memory before the first step. The model weights do not change between chunks of one step, so the training is the same in distribution. The failed runs left no result and are repeated with the same seed.
