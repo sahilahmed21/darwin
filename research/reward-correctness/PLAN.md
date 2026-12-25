@@ -105,3 +105,7 @@ All entries so far predate any model output.
     - The `sudoku` arms still differ in kind: the buggy arm copies the givens and fills blanks with 1, the fixed arm tries to fill them.
     - The two primary outcomes, their 8 comparisons and `predictions.json` are unchanged and reported first.
 16. **Batch time limits raised** from 7,200 to 9,000 s per run and 30,000 to 40,000 s per batch, because one `game_of_life` run took 6,396 s. No training setting changed.
+17. **`figlet_font` prompts are read in slices of 512 tokens** (`prefill_chunk_size`), in both arms. Chunks of 32 answers (entry 14) were not enough: both seed 0 runs ran out of memory at 2,846 and 2,889 s, and left no result.
+    - Cause: the median prompt is 416 tokens but the longest is 2,215 (not about 3,400, as entry 14 says), and seed 0 meets it at step 12. The one-step test of entry 14 never reached it.
+    - Checked on a T4 with the longest prompts of seed 0 and every answer forced to 1,024 tokens, for 2 steps: the old code fails on the same 2.34 GiB request, the new code finishes with a peak of 8.6 GiB. On a small CPU model, greedy output is identical with and without slices.
+    - Memory only; no training setting changed. All six `figlet_font` runs use this code.
