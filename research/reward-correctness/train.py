@@ -178,7 +178,7 @@ def train(name, grader, seed, steps, work):
         per_device_train_batch_size=SAMPLES,  # counted in completions: one prompt per micro-batch
         num_generations=SAMPLES,
         gradient_accumulation_steps=PROMPTS,
-        # memory only: 3,400-token prompts do not fit 128 at a time on a T4; the weights are the same for every chunk
+        # memory only: 2,200-token prompts do not fit 128 at a time on a T4; the weights are the same for every chunk
         steps_per_generation=4 if name == "figlet_font" else None,
         shuffle_dataset=False,  # train_rows already fixed the order
         learning_rate=LEARNING_RATE,
@@ -187,7 +187,9 @@ def train(name, grader, seed, steps, work):
         optim=OPTIMIZER,
         max_completion_length=MAX_NEW_TOKENS,
         **SAMPLING,
-        generation_kwargs={"eos_token_id": eos},  # the trainer would keep only the tokenizer's one of the two
+        # eos: the trainer would keep only the tokenizer's one of the two
+        # prefill_chunk_size, memory only: reads a long prompt in slices, 32 x 2,215 tokens at once do not fit a T4
+        generation_kwargs={"eos_token_id": eos, **({"prefill_chunk_size": 512} if name == "figlet_font" else {})},
         loss_type="grpo",  # the 1.20.0 default is "dapo"
         epsilon=CLIP,
         beta=KL_BETA,
