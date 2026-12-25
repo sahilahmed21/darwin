@@ -21,7 +21,6 @@ PREDICTORS = ("error_rate", "exposure", "gap", "lazy")
 OUTCOMES = ("harm", "exploitation")
 ARMS = ("buggy", "fixed")
 SEEDS = (0, 1, 2)
-STUDY_PAIRS = 8
 METRICS = ("truth_accuracy", "paid_but_wrong")
 COLOUR, GREY = "#1f5fbf", "#8a8a8a"
 
@@ -35,7 +34,7 @@ def run_hash(predictions_hash):
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-def load_runs(runs_dir, names, controls, expected_hash, partial):
+def load_runs(runs_dir, study, controls, expected_hash, partial):
     """{(pair, arm, seed): run} of the study runs, and the list of problems a partial report tolerates."""
     runs = {}
     for path in sorted(Path(runs_dir).glob("*.json")):
@@ -50,7 +49,7 @@ def load_runs(runs_dir, names, controls, expected_hash, partial):
             raise SystemExit(f"{path.name}: not a run result ({type(e).__name__}: {e})")
         if digest != expected_hash:
             raise SystemExit(f"{path.name}: config hash differs ({digest}, train.py and predictions.json give {expected_hash})")
-        if key[0] not in names or key[1] not in ARMS or key[2] not in SEEDS:
+        if key[0] not in controls.union(study) or key[1] not in ARMS or key[2] not in SEEDS:
             raise SystemExit(f"{path.name}: not a run of the study (pair, arm, seed = {key})")
         if not all(type(v) in (int, float) and 0 <= v <= 1 for v in values):
             raise SystemExit(f"{path.name}: value outside 0-1 or not a number: {values}")
@@ -63,9 +62,7 @@ def load_runs(runs_dir, names, controls, expected_hash, partial):
     trained = {pair for pair, _, _ in runs}
     missing = [k for k in itertools.product(sorted(trained), ARMS, SEEDS) if k not in runs]
     problems = [f"missing run: {pair} {arm} seed {seed}" for pair, arm, seed in missing]
-    ranked = len(trained - controls)
-    if ranked != STUDY_PAIRS:
-        problems.append(f"{ranked} ranked pairs have runs, the study has {STUDY_PAIRS}")
+    problems += [f"pair without runs: {n}" for n in study if n not in trained]
     if problems and not partial:
         raise SystemExit("incomplete study (use --partial for a labelled partial report):\n  " + "\n  ".join(problems))
     return runs, problems
@@ -357,7 +354,7 @@ def main(argv=None):
     pred = predictions["pairs"]
     controls = {n for n, p in pred.items() if p["control"]}
     expected = run_hash(predictions["config_hash"])
-    runs, problems = load_runs(args.runs, set(pred), controls, expected, args.partial)
+    runs, problems = load_runs(args.runs, predictions["study_pairs"], controls, expected, args.partial)
     results = analyze(predictions, runs, problems)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(results, indent=2) + "\n")

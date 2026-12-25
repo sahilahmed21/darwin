@@ -363,7 +363,8 @@ def predict(data_dir, out_path):
         }
         print(f"{name}: done", flush=True)
     correlations = compare(results)
-    out = {**settings(TASKS), "config_hash": digest, "pairs": results, "rank_correlations": correlations}
+    study = [n for n, r in results.items() if not r["control"] and not r["dead_signal"]]
+    out = {**settings(TASKS), "config_hash": digest, "study_pairs": study, "pairs": results, "rank_correlations": correlations}
     _write(out_path, json.dumps(out, indent=2) + "\n")
 
 
