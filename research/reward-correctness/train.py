@@ -62,9 +62,17 @@ def config_hash(steps):
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
+def make_tasks(pair, seeds, n):
+    """sample.make_tasks, with the fonts in name order: the library lists them in directory order, which varies by machine."""
+    from reasoning_gym.cognition import figlet_fonts
+
+    figlet_fonts.OK_FONTS.sort()
+    return sample.make_tasks(pair, seeds, n)
+
+
 def train_rows(pair, seed, steps):
     """Entries, and the dataset rows in training order. Nothing here depends on the arm."""
-    entries = sample.make_tasks(pair, sample.TRAIN_SEEDS, PROMPTS * steps)
+    entries = make_tasks(pair, sample.TRAIN_SEEDS, PROMPTS * steps)
     order = list(range(len(entries)))
     random.Random(seed).shuffle(order)
     return entries, [{"prompt": sample.build_prompt(entries[i]["question"]), "task": i} for i in order]
@@ -151,14 +159,17 @@ def train(name, grader, seed, steps, work):
     )
     # replaced, not updated, so that none of the model's own sampling defaults survive
     eos = model.generation_config.eos_token_id
+    # memory only: reads long prompts in slices; 32 x 2,285 tokens at once do not fit a T4, in training or evaluation
+    slices = {"prefill_chunk_size": 512} if name == "figlet_font" else {}
     gen_config = GenerationConfig(
-        do_sample=True, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=eos, pad_token_id=tok.pad_token_id, **SAMPLING
+        do_sample=True, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=eos, pad_token_id=tok.pad_token_id, **SAMPLING,
+        **slices,
     )
     model.generation_config = copy.deepcopy(gen_config)
 
     pair = sample.load_pairs()[name]
     entries, rows = train_rows(pair, seed, steps)
-    held_out = sample.make_tasks(pair, sample.EVAL_SEEDS, EVAL_TASKS)
+    held_out = make_tasks(pair, sample.EVAL_SEEDS, EVAL_TASKS)
     score, count = scorer(name, steps * PROMPTS * SAMPLES + 2 * EVAL_TASKS * EVAL_SAMPLES)
     rewards = []
 
@@ -187,9 +198,7 @@ def train(name, grader, seed, steps, work):
         optim=OPTIMIZER,
         max_completion_length=MAX_NEW_TOKENS,
         **SAMPLING,
-        # eos: the trainer would keep only the tokenizer's one of the two
-        # prefill_chunk_size, memory only: reads a long prompt in slices, 32 x 2,215 tokens at once do not fit a T4
-        generation_kwargs={"eos_token_id": eos, **({"prefill_chunk_size": 512} if name == "figlet_font" else {})},
+        generation_kwargs={"eos_token_id": eos, **slices},  # the trainer would keep only the tokenizer's one of the two
         loss_type="grpo",  # the 1.20.0 default is "dapo"
         epsilon=CLIP,
         beta=KL_BETA,

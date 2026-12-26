@@ -64,6 +64,18 @@ def test_task_order(tmp_path, monkeypatch):
     assert all(set(r) == {"prompt", "task"} for r in first)  # no answer or truth goes to the trainer
 
 
+def test_figlet_tasks_do_not_depend_on_font_file_order(monkeypatch):
+    from reasoning_gym.cognition import figlet_fonts
+
+    pair = sample.load_pairs()["figlet_font"]
+    questions = []
+    for fonts in (sorted(figlet_fonts.OK_FONTS), sorted(figlet_fonts.OK_FONTS, reverse=True)):  # two machines
+        monkeypatch.setattr(figlet_fonts, "OK_FONTS", fonts)
+        entries, _ = train.train_rows(pair, 0, 1)
+        questions.append([e["question"] for e in entries + train.make_tasks(pair, sample.EVAL_SEEDS, 8)])
+    assert questions[0] == questions[1]
+
+
 def test_finished_run_is_skipped(tmp_path, capsys):
     (tmp_path / "p-shipped-seed0.json").write_text("{}")
     train.main(["--pair", "p", "--arm", "shipped", "--seed", "0", "--out", str(tmp_path)])
