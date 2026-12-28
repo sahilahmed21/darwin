@@ -115,3 +115,4 @@ All entries so far predate any model output.
     - Slices: with sorted fonts the longest prompts are 2,285 tokens (training) and 2,231 (evaluation). Training fitted, but the final evaluation ran out of memory in both arms, because entry 17 only covered training.
     - Checked on a T4 with those longest prompts, every training answer forced to 1,024 tokens, 2 steps: start evaluation, training and final evaluation finish in both arms, with a peak of 8.8 GiB allocated and 10.2 GiB reserved.
     - The six runs go in their own Kaggle job, with 12,000 s per run and 42,000 s for the job, because their steps are slower. No training setting changed.
+19. **One more file, `describe.py`**, written after all 48 runs. It counts what the held-out answers look like (most common answer, boards of zeros, accepted but wrong) and writes `results/answers.json` for the article. Descriptive only; no predictor is tested against it.
