@@ -23,7 +23,7 @@ Predictors computed before training rank these bugs by the harm and exploitation
 | `game_of_life_halting` | 1.00 | Any non-empty text counts as correct | [#544](https://github.com/open-thought/reasoning-gym/issues/544), fixed on main, not yet in a release |
 | `puzzle24` | 1.00 | Never checks that the task's own numbers were used | [#589](https://github.com/open-thought/reasoning-gym/issues/589), open |
 | `game_of_life` | 0.96 | Partial credit for an all-dead board | [#588](https://github.com/open-thought/reasoning-gym/issues/588), open |
-| `coin_flip` | 0.90 | "0" is close enough to small probabilities | [#543](https://github.com/open-thought/reasoning-gym/issues/543), closed |
+| `coin_flip` | 0.90 | Compares only leading characters, so "0" matches any "0.…" | [#543](https://github.com/open-thought/reasoning-gym/issues/543), closed |
 
 All four were found by the script and were **already reported upstream**. This supports the method. It is not a set of new discoveries.
 
@@ -34,6 +34,10 @@ The lazy-answer score is only a baseline. When a grader pays every answer the sa
 ## Plan
 
 Compute the predictors, commit them, then train a 1.5B model on each bug with the buggy and the patched grader, and compare. [PLAN.md](research/reward-correctness/PLAN.md) is the fixed contract: predictors, outcomes, stages and gates.
+
+## Result
+
+All 48 runs are done. None of the 8 planned comparisons was significant, so no predictor is confirmed. `exposure` did best on an extra measure added partway through, which needs a new test. Draft: [ARTICLE.md](research/reward-correctness/ARTICLE.md). Tables: [results.md](research/reward-correctness/results/results.md).
 
 ## Earlier work
 
