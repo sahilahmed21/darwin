@@ -109,3 +109,9 @@ All entries so far predate any model output.
     - Cause: the median prompt is 416 tokens but the longest is 2,215 (not about 3,400, as entry 14 says), and seed 0 meets it at step 12. The one-step test of entry 14 never reached it.
     - Checked on a T4 with the longest prompts of seed 0 and every answer forced to 1,024 tokens, for 2 steps: the old code fails on the same 2.34 GiB request, the new code finishes with a peak of 8.6 GiB. On a small CPU model, greedy output is identical with and without slices.
     - Memory only; no training setting changed. All six `figlet_font` runs use this code.
+18. **`figlet_font` uses its fonts in name order, and its evaluations also read prompts in slices of 512 tokens**, in both arms.
+    - Fonts: the library lists its font files in directory order, which varies by machine, so the same seed gave the same words in different fonts on the laptop and on Kaggle. `train.py` now sorts the list. No `figlet_font` run had finished before this change. The other seven pairs do not use fonts, and all their saved runs have identical start scores within each pair.
+    - Limitation: the `figlet_font` prediction was sampled before this change, so its tasks may have used other fonts than the training runs. The prediction is frozen and was not sampled again.
+    - Slices: with sorted fonts the longest prompts are 2,285 tokens (training) and 2,231 (evaluation). Training fitted, but the final evaluation ran out of memory in both arms, because entry 17 only covered training.
+    - Checked on a T4 with those longest prompts, every training answer forced to 1,024 tokens, 2 steps: start evaluation, training and final evaluation finish in both arms, with a peak of 8.8 GiB allocated and 10.2 GiB reserved.
+    - The six runs go in their own Kaggle job, with 12,000 s per run and 42,000 s for the job, because their steps are slower. No training setting changed.
