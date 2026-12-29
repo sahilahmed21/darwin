@@ -116,3 +116,4 @@ All entries so far predate any model output.
     - Checked on a T4 with those longest prompts, every training answer forced to 1,024 tokens, 2 steps: start evaluation, training and final evaluation finish in both arms, with a peak of 8.8 GiB allocated and 10.2 GiB reserved.
     - The six runs go in their own Kaggle job, with 12,000 s per run and 42,000 s for the job, because their steps are slower. No training setting changed.
 19. **One more file, `describe.py`**, written after all 48 runs. It counts what the held-out answers look like (most common answer, boards of zeros, accepted but wrong) and writes `results/answers.json` for the article. Descriptive only; no predictor is tested against it.
+20. **The stage 1 check of `truth` was automated**, run by the graders' own author. No person has reviewed the graders.
