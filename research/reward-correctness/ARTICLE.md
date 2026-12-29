@@ -1,5 +1,3 @@
-> ⚠️ DRAFT — FOR HUMAN REVIEW ONLY. Not reviewed by Fulcrum Legal, IT security, compliance, or clinical professionals. Do not share externally or with client. If in doubt please reach out to CISO@fulcrumdigital.com
->
 > AI-generated. Validate with a qualified professional.
 
 # Can you tell which grader bugs a model will exploit before you train it?
