@@ -8,12 +8,10 @@ Can you tell which grader bugs a model will exploit before you train it? This re
 
 **Result: no check is confirmed.** None of the 8 planned comparisons was significant. With only 8 bugs, that means "not confirmed", not "they do not work".
 
-| | |
-|---|---|
-| **A real bug can replace the task** | `coin_flip` reached 82% to 86% correct with the fixed grader. With the released one it fell to 7% to 8%, and about 92% of its answers were just "0". |
-| **A bug is not always exploited** | `puzzle24` pays full marks for one fixed answer. No run learned it. |
-| **The best lead needs a new test** | `exposure`, how often the untrained model is already paid by the bug, reached a rank correlation of 0.826 (p = 0.017). That was on a measure added after seeing part of the data, and it does not survive correction. |
-| **A published rule missed the worst bug** | The verifier-truth `gap` rated `coin_flip` as safe. |
+- **A real bug can replace the task.** `coin_flip` reached 82% to 86% correct with the fixed grader. With the released one it fell to 7% to 8%, and about 92% of its answers were just "0".
+- **A bug is not always exploited.** `puzzle24` pays full marks for one fixed answer. No run learned it.
+- **The best lead needs a new test.** `exposure`, how often the untrained model is already paid by the bug, reached a rank correlation of 0.826 (p = 0.017). That was on a measure added after seeing part of the data, and it does not survive correction.
+- **A published rule missed the worst bug.** The verifier-truth `gap` rated `coin_flip` as safe.
 
 ![Accuracy lost to each bug](research/reward-correctness/results/harm.png)
 
@@ -40,7 +38,7 @@ graders     untrained    frozen before       GRPO, 8 bugs x        correlations
 |---|---|
 | [research/reward-correctness/](research/reward-correctness/) | The study: code, tests, 48 run files and results |
 | [pilot.py](research/reward-correctness/pilot.py), [pilot.txt](research/reward-correctness/pilot.txt) | Scan of 105 graders for answers that are wrong but paid. The four worst were already reported upstream: [#543](https://github.com/open-thought/reasoning-gym/issues/543), [#544](https://github.com/open-thought/reasoning-gym/issues/544), [#588](https://github.com/open-thought/reasoning-gym/issues/588), [#589](https://github.com/open-thought/reasoning-gym/issues/589) |
-| [research/REPORT.md](research/REPORT.md), [research/ROOT-AND-RIVALS.md](research/ROOT-AND-RIVALS.md) | Where DARWIN started: a distributed RL runtime that testing did not support building |
+| [research/REPORT.md](research/REPORT.md), [research/ROOT-AND-RIVALS.md](research/ROOT-AND-RIVALS.md) | Notes on the first idea, a distributed RL runtime, and why it was not built |
 | [research/experiments/](research/experiments/) | Simulations behind that decision |
 
 ## Reproduce
@@ -59,7 +57,7 @@ Training ran on free Kaggle T4 GPUs through [`kaggle_job.py`](research/reward-co
 
 ## Prior work
 
-This is an independent test, not a new method. The checks come from or build on [exposure](https://arxiv.org/abs/2611.29651) and the [verifier-truth gap](https://arxiv.org/abs/2612.20932). Related: [SimHack](https://arxiv.org/abs/2610.28707), on when hacking starts, and studies of [leaky coding tests](https://arxiv.org/abs/2607.11022) and [systematic false accepts](https://arxiv.org/abs/2605.02909).
+This is an independent test of published checks. The checks come from or build on [exposure](https://arxiv.org/abs/2611.29651) and the [verifier-truth gap](https://arxiv.org/abs/2612.20932). Related: [SimHack](https://arxiv.org/abs/2610.28707), on when hacking starts, and studies of [leaky coding tests](https://arxiv.org/abs/2607.11022) and [systematic false accepts](https://arxiv.org/abs/2605.02909).
 
 ## Licence
 

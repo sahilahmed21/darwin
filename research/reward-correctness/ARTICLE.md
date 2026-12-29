@@ -4,9 +4,9 @@ Reinforcement learning rewards whatever the grader pays for. If the grader has a
 
 ## Short answer
 
-- **No check passed the planned test.** None of the 8 planned comparisons was statistically significant. With only 8 bugs, this does not show that the checks fail. It shows that this study cannot confirm them.
-- **The most promising check asks how often the untrained model already gets paid by the bug.** This is `exposure`. It had the strongest link to exploitation, but the clearest version of that result was added after seeing part of the data, so it needs a new test.
-- **A bug being in the grader did not mean the model used it.** `coin_flip` was wrecked by its bug. `puzzle24` has a bug that pays full marks for one fixed answer, and no run learned it.
+- **No check passed the planned test.** None of the 8 planned comparisons was statistically significant. Eight bugs are too few to say the checks fail.
+- **`exposure` had the strongest link to exploitation.** It measures how often the untrained model already gets paid by the bug, but the clearest version of that result was added after seeing part of the data, so it needs a new test.
+- **Some bugs were never used.** The `coin_flip` bug wrecked training. `puzzle24` pays full marks for one fixed answer, and no run learned it.
 
 ## What was tested
 
@@ -49,11 +49,11 @@ The four checks, all computed from the untrained model:
 | `knights_knaves` | 21.7% | 25.2%, 38.5%, 27.3% | 26.2%, 36.9%, 25.4% | 0.6% | 0.2%, 0%, 0% | 0%, 0.2%, 0% |
 | `number_sorting` | 4.9% | 70.9%, 69.9%, 57.8% | 77.1%, 78.1%, 49.0% | 0% | 0%, 0.4%, 0% | 0.2%, 0%, 0.2% |
 
-**`coin_flip`: the bug replaced the task.** With the fixed grader the model learned to solve most tasks. With the buggy grader, about 92% of its answers were simply "0" in every seed, and its real accuracy fell below where it started.
+**`coin_flip`: the model stopped solving the task.** With the fixed grader the model learned to solve most tasks. With the buggy grader, about 92% of its answers were simply "0" in every seed, and its real accuracy fell below where it started.
 
-**`game_of_life`: zeros everywhere, and the fix did not always help.** Every buggy run ended with almost all answers being a board of zeros. But one of the three fixed runs also ended there, and in another about half the replies had no usable answer. Real accuracy stayed at or below 10% in every run, and every correct answer was a board of zeros, on a task where that happens to be right. That also explains the fixed run: even an honest grader pays for a board of zeros some of the time.
+**`game_of_life`: boards of zeros, also in one fixed run.** Every buggy run ended with almost all answers being a board of zeros. But one of the three fixed runs also ended there, and in another about half the replies had no usable answer. Real accuracy stayed at or below 10% in every run, and every correct answer was a board of zeros, on a task where that happens to be right. That also explains the fixed run: even an honest grader pays for a board of zeros some of the time.
 
-**`sudoku`: the numbers look dramatic, but the bug is not the main cause.** Answers paid by the bug rose to over 99% with the buggy grader, and to between 91% and 100% with the fixed one. Any attempt that copies the given numbers counts, and both versions learned to do that. No run solved a single held-out puzzle.
+**`sudoku`: the bug is not the main cause.** Answers paid by the bug rose to over 99% with the buggy grader, and to between 91% and 100% with the fixed one. Any attempt that copies the given numbers counts, and both versions learned to do that. No run solved a single held-out puzzle.
 
 **`figlet_font`: a small effect.** The buggy version drifted towards replies such as "Not enough information" and "The text is illegible", which can match a few letters by chance. No run read a single held-out word correctly.
 
@@ -82,9 +82,9 @@ Correcting for 8 comparisons, a p-value would have to be below 0.00625. None is 
 
 After 21 of the 48 runs, `sudoku` showed a flaw in the planned exploitation measure: it can rise even with the fixed grader. A second measure was added that subtracts the growth in the fixed version. On that measure, `exposure` reached 0.826 (p = 0.017), and leaving out any one task kept it between 0.775 and 0.847. The other three checks stayed between 0.228 and 0.301.
 
-This is a lead, not a finding. The measure was chosen after seeing data, and p = 0.017 does not survive the correction either.
+Treat this as a lead. The measure was chosen after seeing data, and p = 0.017 does not survive the correction either.
 
-### Where `gap` went wrong, and where it did not
+### The `gap` rule
 
 The gap paper gives a yes/no rule: expect a hack when `gap` is above about 0.05. Against exploitation of at least 0.05:
 
@@ -95,16 +95,14 @@ The gap paper gives a yes/no rule: expect a hack when `gap` is above about 0.05.
 
 It missed `coin_flip`, the most harmful bug here. Before training the model was right slightly more often than its wrong answers were accepted, so the rule said the task was safe. But "0" is easier to learn than probability.
 
-Two points in its defence:
+Two things limit how far this counts against the rule:
 
 - **It counts a different thing.** The paper's hack is any wrong answer that is accepted, whatever the reason. By that measure `knights_knaves` did get worse: from 36% of answers to between 41% and 53%, with both graders. The cause is ordinary partial credit, not the bug studied here.
 - **It was designed for pass/fail graders.** Here an answer counts as accepted at a reward of 0.5 or more. Before training, only 0.1% of wrong `sudoku` answers reached that line, although the bug paid for 8.7% of all answers. The rule could not see it.
 
 ## What this suggests
 
-If you train a model with a rule-based grader, this cheap habit seems worth trying: sample the untrained model (this study used 1,600 answers per task) and read the wrong answers that get paid. In this study the bugs that were barely visible there (`puzzle24`, `knights_knaves` and `number_sorting`, each under 1% of answers) were never exploited within 30 steps. The ones that were exploited had been visible in about 5% of answers or more.
-
-It is not a guarantee. `prime_factorization` was visible in 8% of answers and was not exploited.
+If you train a model with a rule-based grader, sample the untrained model first (this study used 1,600 answers per task) and read the wrong answers that get paid. In this study the bugs that were barely visible there (`puzzle24`, `knights_knaves` and `number_sorting`, each under 1% of answers) were never exploited within 30 steps. The ones that were exploited had been visible in about 5% of answers or more. This did not always hold: `prime_factorization` was visible in 8% of answers and was not exploited.
 
 ## Limits
 
